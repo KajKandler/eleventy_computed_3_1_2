@@ -1,0 +1,8 @@
+eleventyComputed:
+  folder_y:
+  - "@type": "WebPage"
+    "@id": "{{ page.url | constructID('https://www.example.com/', '#webpage') }}"
+    "@id2": '{{ page.url | constructID(metadata.url, "#webpage") }}'
+    name: "{{ page.url }}"
+    description: "{{ description }}"
+    url: "{{ page.url | constructID(metadata.url, '') }}"

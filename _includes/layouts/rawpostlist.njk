@@ -1,0 +1,10 @@
+	{% set postIndex = collections.post | sort('data') %}
+	{%- css %}.postlist { counter-reset: start-from "1" }{% endcss %}
+	<ol class="postlist">
+	{%- for post in postIndex %}
+		<li class="postlist-item{% if post.url == url %} postlist-item-active{% endif %}">
+			<a href="{{ post.url }}" class="postlist-link">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{% endif %}</a>
+			<time class="postlist-date" datetime="{{ post.data.datePublished }}">{{ post.data.datePublished | readableDate("LLLL yyyy") }}</time>
+		</li>
+	{%- endfor %}
+	</ol>
