@@ -1,6 +1,6 @@
 
 import { DateTime } from "luxon";
-import { HtmlBasePlugin } from "@11ty/eleventy";
+import { constructID } from "../_config/schemaOrg.js"
 
 function getUrlFilter(eleventyConfig) {
 	// eleventyConfig.pathPrefix was first available in Eleventy 2.0.0-canary.15
@@ -111,20 +111,7 @@ export default function (eleventyConfig) {
 		(strings || []).sort((b, a) => b.localeCompare(a))
 	);
 
-	eleventyConfig.addFilter("constructID", (relative_url, base, fragment) => {
-		if (fragment === undefined) { console.log(" ...", relative_url, base, fragment) }
-		console.log("...", relative_url, base, fragment)
-		try {
-			const u = HtmlBasePlugin.applyBaseToUrl(fragment, base || "", {
-				pathPrefix: eleventyConfig.pathPrefix || "",
-				pageUrl: relative_url
-			});
-			return u.href;
-		} catch (e) {
-			console.log("construct ID error error: ", e);
-			throw e;
-		}
-	});
+	eleventyConfig.addFilter("constructID", constructID);
 
 	eleventyConfig.addFilter("eleventyNavigationToSchemaOrg", function navigationToSchemaOrg(breadcrumbs, website, options = {}) {
 		options = Object.assign({

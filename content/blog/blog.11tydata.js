@@ -1,3 +1,5 @@
+import { constructID } from "../../_config/SchemaOrg.js"
+
 export default {
     layout: "layouts/post.njk",
     tags: ["post"],
@@ -5,8 +7,8 @@ export default {
         folder_js: [
             {
                 "@type": "WebPage",
-                "@id": "{{ page.url | constructID(metadata.url, '#webpage') }}",
-                "@id2": '{{ page.url | constructID(metadata.url, "#webpage") }}',
+                "@id": (data) => { return constructID(data.page.url, data.metadata.url, "#webpage-foo") },
+                "@id2": "{{ page.url | constructID(metadata.url, '#webpage-bar') }}",
                 name: "{{ page.url }}",
                 description: "{{ description }}",
                 url: "{{ page.url | constructID(metadata.url, '') }}",
@@ -27,7 +29,7 @@ export default {
         eleventyNavigation: {
             key: "{{ title | slugify }}",
             parent: "Blog",
-            title: "{{ page.url }}"
+            title: "{{ title }}"
         },
     }
 };

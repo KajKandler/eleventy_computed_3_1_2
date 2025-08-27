@@ -9,8 +9,10 @@ tags:
 eleventyComputed:
   markdown_file:
   - "@type": Fantasy
-    "@id": '{{ page.url }}'
-    name: '{{ page.url | constructID(metadata.url, "#fantasy") }}'
+    "@id": "{{ page.url | constructID(metadata.url, '#fantasy') }}"
+    name: "{{ page.url }}"
+    page_url: "{{ page.url }}"
+    metadata_url: "{{ metadata.url }}"
             
   eleventyNavigation:
     key: Blog
